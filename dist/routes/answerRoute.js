@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const auth_1 = require("../middleware/auth");
+const answerController_1 = require("../controllers/answerController");
+const constant_1 = require("../config/constant");
+const router = (0, express_1.Router)();
+router.post("/", auth_1.requireAuth, (0, auth_1.authorizeRole)([constant_1.ROLE.ADMIN, constant_1.ROLE.USER]), answerController_1.generateAnswer);
+router.get("/history", auth_1.requireAuth, (0, auth_1.authorizeRole)([constant_1.ROLE.ADMIN, constant_1.ROLE.USER]), answerController_1.getHistoryAnswer);
+exports.default = router;
